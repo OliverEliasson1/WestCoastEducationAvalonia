@@ -5,5 +5,9 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Client.Views.MainWindow"
         Title="WestcoastEducation">
-    Welcome to Westcoast Education
+    <Grid>
+        <StackPanel Grid.Row="0">
+            <Label Content="Bajs"></Label>
+        </StackPanel>
+    </Grid>
 </Window>

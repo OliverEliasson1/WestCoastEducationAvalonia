@@ -1,6 +1,14 @@
-﻿namespace client;
+using Client.Interfaces;
 
-public class EducationLeader
+namespace Client.Models;
+
+public class EducationLeader : Teacher, IHasPersonalIdentityNumber
 {
+    public required string PersonalIdentityNumber { get; set; }
+    public required DateOnly EmploymentDate { get; set; }
 
+    public override string ToString()
+    {
+        return $"{base.ToString()}\nPersonnummer: {PersonalIdentityNumber}\nAnställningsdatum: {EmploymentDate}";
+    }
 }
