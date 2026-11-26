@@ -1616,19 +1616,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\olive\\.nuget\\packages\\": {}
+    "C:\\Users\\Olive\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Programming\\C#\\Skola\\WestcoastEducationAvalonia\\Client\\Client.csproj",
+      "projectUniqueName": "C:\\Programmering\\C#\\WestCoastEducationAvalonia\\Client\\Client.csproj",
       "projectName": "Client",
-      "projectPath": "C:\\Programming\\C#\\Skola\\WestcoastEducationAvalonia\\Client\\Client.csproj",
-      "packagesPath": "C:\\Users\\olive\\.nuget\\packages\\",
-      "outputPath": "C:\\Programming\\C#\\Skola\\WestcoastEducationAvalonia\\Client\\obj\\",
+      "projectPath": "C:\\Programmering\\C#\\WestCoastEducationAvalonia\\Client\\Client.csproj",
+      "packagesPath": "C:\\Users\\Olive\\.nuget\\packages\\",
+      "outputPath": "C:\\Programmering\\C#\\WestCoastEducationAvalonia\\Client\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\olive\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Olive\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -1699,7 +1699,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
