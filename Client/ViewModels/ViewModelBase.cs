@@ -2,7 +2,7 @@ using System;
 
 namespace Client.ViewModels;
 
-public class BaseViewModel
+public class ViewModelBase
 {
 
 }

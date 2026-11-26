@@ -1,0 +1,6 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Add Resources Here -->
+   <Color x:Key="PrimaryForegroundColor">White</Color>
+   <Color x:Key="PrimaryBackgroundColor">#6B4C0B</Color>
+</ResourceDictionary>

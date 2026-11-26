@@ -1,10 +1,13 @@
-using System;
-
-namespace client.Models;
+﻿namespace Client.Models;
 
 public class Address
 {
-    public string StreetAdress { get; set; }
-    public string ZipCode { get; set; }
-    public string City { get; set; }
+    public required string StreetAddress { get; set; }
+    public required string PostalCode { get; set; }
+    public required string City { get; set; }
+
+    public override string ToString()
+    {
+        return $"{StreetAddress}\n{PostalCode} {City}";
+    }
 }
