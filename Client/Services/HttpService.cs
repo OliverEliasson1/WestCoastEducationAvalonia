@@ -1,5 +1,12 @@
+using System;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Threading.Tasks;
 using Client.Interfaces;
 using Microsoft.Extensions.Configuration;
 
@@ -14,7 +21,8 @@ public class HttpService<T> : IDisposable, IHttpService<T> where T : class
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-        WriteIndented = true
+        WriteIndented = true,
+        Converters = {new JsonStringEnumConverter()},
     };
 
     public HttpService()
@@ -24,7 +32,7 @@ public class HttpService<T> : IDisposable, IHttpService<T> where T : class
             .Build();
 
         var apiKey = config.GetSection("Settings:ApiKey").Value!;
-        _baseUrl = config.GetSection("Settings:ApiKey").Value!;
+        _baseUrl = config.GetSection("Settings:BaseUrl").Value!;
 
         _httpClient = new()
         {
@@ -82,19 +90,42 @@ public class HttpService<T> : IDisposable, IHttpService<T> where T : class
             throw new Exception(ex.Message);
         }
     }
-
-    public Task Post(string resource, T data)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task Put(string resource, T data, string objectId)
-    {
-        throw new NotImplementedException();
-    }
-
     public void Dispose()
     {
-        throw new NotImplementedException();
+        _httpClient.Dispose();
+        GC.SuppressFinalize(this);
     }
+
+    public async Task Post(string resource, T data)
+    {
+        try
+        {
+            _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            await _httpClient.PostAsJsonAsync<T>($"{_baseUrl}/{resource}", data, _options);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(ex.Message);
+        }
+    }
+
+    
+
+    public async Task Put(string resource, T data, string objectId)
+    {
+        try
+        {
+            _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+            await _httpClient.PutAsJsonAsync<T>($"{_baseUrl}/{resource}/{objectId}", data, _options);
+        }
+        catch (HttpRequestException ex)
+        {
+            throw new Exception(ex.Message);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(ex.Message);
+        }
+    }   
 }
