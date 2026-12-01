@@ -1,4 +1,5 @@
 using System;
+using Client.Factories;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -9,7 +10,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private readonly PageViewFactory? _pageViewFactory;
 
     [ObservableProperty]
-    public partial ViewModelBase currentView { get; set; } = new();
+    public partial ViewModelBase CurrentView { get; set; } = new();
 
     [ObservableProperty]
     public partial bool IsBusy { get; set; }
@@ -23,20 +24,20 @@ public partial class MainWindowViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void GoToHome() => currentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.Home);
+    private void GoToHome() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.Home);
     [RelayCommand]
-    private void GoToStudents() => currentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.Students);
+    private void GoToStudents() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.Students);
     [RelayCommand]
-    private void GoToAddStudents() => currentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.AddStudent);
+    private void GoToAddStudents() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.AddStudent);
     [RelayCommand]
-    private void GoToTeachers() => currentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.Teachers);
+    private void GoToTeachers() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.Teachers);
     [RelayCommand]
-    private void GoToAddTeachers() => currentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.AddTeacher);
+    private void GoToAddTeachers() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.AddTeacher);
     
     [RelayCommand]
-    private void GoToCourses() => currentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.Courses);
+    private void GoToCourses() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.Courses);
     [RelayCommand]
-    private void GoToAddCourses() => currentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.AddCourse);
+    private void GoToAddCourses() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewEnum.AddCourse);
 }
 
 
