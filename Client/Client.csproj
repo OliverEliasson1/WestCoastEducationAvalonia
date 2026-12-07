@@ -17,6 +17,8 @@
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <AvaloniaResource Include="Assets\**\*" />
+    <AvaloniaXaml Remove="Assets/Resources/ColorResource.axaml" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
     <PackageReference Include="Svg.Controls.Skia.Avalonia" Version="12.0.0.17" />

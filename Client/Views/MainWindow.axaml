@@ -7,7 +7,8 @@
         Title="WestcoastEducation">
     <Grid>
         <StackPanel Grid.Row="0">
-            <Label Content="Bajs"></Label>
+            <Label Content="
+            "></Label>
         </StackPanel>
     </Grid>
 </Window>
