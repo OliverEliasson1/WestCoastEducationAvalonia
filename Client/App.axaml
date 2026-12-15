@@ -15,8 +15,15 @@
     </Application.Styles>
 
     <Application.Resources>
-        <FontFamily x:Key="QuicksandFont">avares://Client/Assets/Fonts#Quicksand</FontFamily>
-        <FontFamily x:Key="IconFont">avares://Client/Assets/Fonts#Phosphor</FontFamily>
+        <ResourceDictionary>
+            <FontFamily x:Key="QuicksandFont">avares://Client/Assets/Fonts#Quicksand</FontFamily>
+            <FontFamily x:Key="IconFont">avares://Client/Assets/Fonts#Phosphor</FontFamily>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceInclude Source="/Assets/Resources/ColorResources.axaml"/>
+                    <ResourceInclude Source="/Assets/Resources/AppResources.axaml"/>
+                </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+        
     </Application.Resources>
 
 
