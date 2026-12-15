@@ -18,7 +18,7 @@
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <AvaloniaResource Include="Assets\**\*" />
-    <AvaloniaXaml Remove="Assets/Resources/ColorResource.axaml" />
+    <AvaloniaXaml Remove="Assets/Resources/ColorResources.axaml" />
     <AvaloniaXaml Remove="Assets\Resources\AppResources.axaml" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />

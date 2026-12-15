@@ -14,7 +14,7 @@
 
     <Panel>
         <Grid ColumnDefinitions="auto,*" Background="{DynamicResource BackgroundColor}">
-            <Border Padding="10" Background="{DynamicResource MenuColor}">
+            <Border Padding="10" Background="{DynamicResource MenuBackground}">
                 <Grid RowDefinitions="*, Auto">
                     <StackPanel Grid.Row="0" Spacing="10">
                         <Button Command="{Binding GoToHomeCommand}">

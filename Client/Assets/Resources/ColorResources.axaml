@@ -2,7 +2,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <!-- Add Resources Here -->
    <Color x:Key="PrimaryForegroundColor">#1F2D3D</Color>
-   <Color x:Key="PrimaryBackgroundColor">#F5F9FD</Color>
-   <Color x:Key="MenuColor">#D6E8F7</Color>
+   <Color x:Key="PrimaryBackgroundColor">#E3EDF7</Color>
+   <Color x:Key="MenuColor">#A9C9E8</Color>
    <Color x:Key="DangerColor">#C0392B</Color>
+   <Color x:Key="WarningColor">#E67E22</Color>
 </ResourceDictionary>

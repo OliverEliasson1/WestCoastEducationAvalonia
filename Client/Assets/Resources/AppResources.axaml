@@ -5,5 +5,5 @@
   <SolidColorBrush x:Key="BackgroundColor" Color="{DynamicResource PrimaryBackgroundColor}" />
   <SolidColorBrush x:Key="Danger" Color="{DynamicResource DangerColor}" />
   <SolidColorBrush x:Key="Warning" Color="{DynamicResource WarningColor}"/>
-  <SolidColorBrush x:Key="MenuColor" Color="{DynamicResource MenuColor}"/>
+  <SolidColorBrush x:Key="MenuBackground" Color="{DynamicResource MenuColor}"/>
 </ResourceDictionary>
