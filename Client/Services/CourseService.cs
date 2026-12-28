@@ -25,13 +25,16 @@ public class CourseService : ICourseService
         return await httpService.Get("courses", searchCriteria);
     }
 
-    public Task<List<Course>> List()
+    public async Task<List<Course>> List()
     {
-        throw new NotImplementedException();
+        var httpService = new HttpService<Course>();
+        var products = await httpService.Get("courses");
+        return products;
     }
 
-    public Task Update(Course course, string _objectId)
+    public async Task Update(Course course, string _objectId)
     {
-        throw new NotImplementedException();
+        var httpService = new HttpService<Course>();
+        await httpService.Put("courses", course, _objectId);
     }
 }
