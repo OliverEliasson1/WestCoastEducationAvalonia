@@ -9,21 +9,22 @@
    <Design.DataContext>
     <vm:CourseViewModel></vm:CourseViewModel>
    </Design.DataContext>
-   <StackPanel>
+   <StackPanel Background="{DynamicResource BackgroundColor}">
     <TextBlock Text="{Binding PageTitle}" FontSize="24"></TextBlock>
     <Border BorderBrush="{DynamicResource ForegroundColor}" BorderThickness="0 0 0 1" Padding="0 50 0 5">
-    <Grid ColumnDefinitions="100,300,100,100" ShowGridLines="True">
+    <Grid ColumnDefinitions="100,300,100,100, 50" ShowGridLines="false">
       <Label Grid.Column="0" Content="Kursnr" />
       <Label Grid.Column="1" Content="Kursnamn" />
       <Label Grid.Column="2" Content="Längd" />
       <Label Grid.Column="3" Content="Kurstyp" />
+      <Label Grid.Column="4" Content="" />
     </Grid>
    </Border>
    <ScrollViewer Height="400">
     <ItemsControl ItemsSource="{Binding Courses}" Margin="0 10 0 0">
       <ItemsControl.ItemTemplate>
         <DataTemplate>
-          <Grid ColumnDefinitions="100,300,100,100" ShowGridLines="True">
+          <Grid ColumnDefinitions="100,300,100,100, 50" ShowGridLines="false">
           <Label Grid.Column="0" Content="{Binding CourseNumber}" />
           <Label Grid.Column="1" Content="{Binding Title}" />
           <StackPanel Grid.Column="2" Orientation="Horizontal"> 
@@ -31,11 +32,25 @@
           <Label Content="{Binding LengthUnit}"/>
           </StackPanel>
           <Label Grid.Column="3" Content="{Binding CourseType}" />
+          <Button Classes="danger" Grid.Column="4" Command="{Binding $parent[UserControl].DataContext.DeleteCommand}" CommandParameter="{Binding CourseNumber}" FontFamily="{DynamicResource IconFont}" Content="&#xe4a6;" Foreground="{DynamicResource Danger}" Padding="6" FontSize="18" Background="Transparent" BorderThickness="0"></Button>
         </Grid>
         </DataTemplate>
       </ItemsControl.ItemTemplate>
     </ItemsControl>
    </ScrollViewer>
+    <Popup IsOpen="{Binding ShowDialog}" Placement="Center">
+        <Border Padding="30" Background="{DynamicResource BackgroundColor}" BorderBrush="{DynamicResource Danger}" BorderThickness="2" CornerRadius="30">
+          <StackPanel Spacing="20">
+            <StackPanel Spacing="20">
+              <TextBlock Padding="20" Text="Är du säker på att du vill ta bort kursen?"  Foreground="{DynamicResource ForegroundColor}" FontSize="22" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+              <Button Command="{Binding ConfirmCommand}" FontFamily="{DynamicResource QuicksandFont}" Foreground="{DynamicResource ForegroundColor}">Ja</Button>
+              <Button Command="{Binding CancelCommand}" FontFamily="{DynamicResource QuicksandFont}" Foreground="{DynamicResource ForegroundColor}">Nej</Button>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Popup>
    </StackPanel>
    
 </UserControl>
