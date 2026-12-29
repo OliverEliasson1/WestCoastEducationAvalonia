@@ -2,7 +2,40 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Client.Views.CourseView">
-  Course View
+             x:Class="Client.Views.CourseView"
+             x:DataType="vm:CourseViewModel">
+   <Design.DataContext>
+    <vm:CourseViewModel></vm:CourseViewModel>
+   </Design.DataContext>
+   <StackPanel>
+    <TextBlock Text="{Binding PageTitle}" FontSize="24"></TextBlock>
+    <Border BorderBrush="{DynamicResource ForegroundColor}" BorderThickness="0 0 0 1" Padding="0 50 0 5">
+    <Grid ColumnDefinitions="100,300,100,100" ShowGridLines="True">
+      <Label Grid.Column="0" Content="Kursnr" />
+      <Label Grid.Column="1" Content="Kursnamn" />
+      <Label Grid.Column="2" Content="Längd" />
+      <Label Grid.Column="3" Content="Kurstyp" />
+    </Grid>
+   </Border>
+   <ScrollViewer Height="400">
+    <ItemsControl ItemsSource="{Binding Courses}" Margin="0 10 0 0">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Grid ColumnDefinitions="100,300,100,100" ShowGridLines="True">
+          <Label Grid.Column="0" Content="{Binding CourseNumber}" />
+          <Label Grid.Column="1" Content="{Binding Title}" />
+          <StackPanel Grid.Column="2" Orientation="Horizontal"> 
+          <Label Content="{Binding Length}" />
+          <Label Content="{Binding LengthUnit}"/>
+          </StackPanel>
+          <Label Grid.Column="3" Content="{Binding CourseType}" />
+        </Grid>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+   </ScrollViewer>
+   </StackPanel>
+   
 </UserControl>

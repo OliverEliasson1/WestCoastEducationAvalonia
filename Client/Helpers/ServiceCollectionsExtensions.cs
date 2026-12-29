@@ -17,6 +17,7 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<PageViewFactory>();
         collection.AddTransient<HomeViewModel>();
         collection.AddTransient<CourseViewModel>();
+        collection.AddTransient<ICourseService, CourseService>();
 
         collection.AddSingleton<Func<PageViewEnum, ViewModelBase>>(c => name => name switch
         {
