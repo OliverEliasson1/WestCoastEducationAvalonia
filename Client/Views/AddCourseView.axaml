@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Views.AddCourseView"
+             x:DataType="vm:AddCourseViewModel">
+<Design.DataContext>
+  <vm:AddCourseViewModel></vm:AddCourseViewModel>
+</Design.DataContext>
+
+  <StackPanel>
+    <TextBlock HorizontalAlignment="Center" FontSize="30" Classes="PageTitle" Text="{Binding PageTitle}" />
+
+    <Border HorizontalAlignment="Center" Padding="0 30">
+      <StackPanel>
+        <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="200 300" RowDefinitions="auto, auto, auto, auto, auto, auto, auto" ShowGridLines="False">
+          <Label Classes="form" HorizontalAlignment="Right" Content="Kursnr"></Label>
+          <Label Classes="form" Grid.Row="1" HorizontalAlignment="Right" Content="Kursnamn"></Label>
+          <Label Classes="form" Grid.Row="2" HorizontalAlignment="Right" Content="Längd"></Label>
+          <Label Classes="form" Grid.Row="3" HorizontalAlignment="Right" Content="Dagar/Veckor"></Label>
+          <Label Classes="form" Grid.Row="4" HorizontalAlignment="Right" Content="Kurstyp"></Label>
+          <Label Classes="form" Grid.Row="5" HorizontalAlignment="Right" Content="Start Datum"></Label>
+          <Label Classes="form" Grid.Row="6" HorizontalAlignment="Right" Content="Slut Datum"></Label>
+          <TextBox Grid.Column="1" HorizontalAlignment="Left" Text="{Binding CourseNumber}" Width="200"></TextBox>
+          <TextBox Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left"  Text="{Binding CourseName}" Width="200" ></TextBox>
+          <TextBox Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left"  Text="{Binding Length}" Width="200" ></TextBox>
+          <ComboBox Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left"  ItemsSource="{Binding LengthUnits}" SelectedItem="{Binding LengthUnitEnum}" Width="200" ></ComboBox>
+          <ComboBox Grid.Column="1" Grid.Row="4" HorizontalAlignment="Left"  ItemsSource="{Binding CourseTypes}" SelectedItem="{Binding CourseType}" Width="200" ></ComboBox>
+          <TextBox Grid.Column="1" Grid.Row="5" HorizontalAlignment="Left"  PlaceholderText="ÅÅÅÅ-MM-DD" Text="{Binding StartDate}" Width="200" ></TextBox>
+          <TextBox Grid.Column="1" Grid.Row="6" HorizontalAlignment="Left"  PlaceholderText="ÅÅÅÅ-MM-DD" Text="{Binding EndDate}" Width="200" ></TextBox>
+        </Grid>
+        <StackPanel Margin="5" HorizontalAlignment="Center" Orientation="Horizontal">
+          <Button Command="{Binding SaveCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe248;" />
+              <Label Content="Spara"/>
+            </StackPanel>
+          </Button>
+          <Button Classes="form" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToCoursesCommand}">
+            <StackPanel Orientation="Horizontal">
+              <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe08a;" />
+              <Label Content="Avbryt"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

@@ -9,8 +9,16 @@
    <Design.DataContext>
     <vm:CourseViewModel></vm:CourseViewModel>
    </Design.DataContext>
-   <StackPanel Background="{DynamicResource BackgroundColor}">
+
+
+   <StackPanel Background="{DynamicResource BackgroundColor}" >
     <TextBlock Text="{Binding PageTitle}" FontSize="24"></TextBlock>
+      <Button HorizontalAlignment="Left" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToAddCoursesCommand}" Padding="1">
+      <StackPanel Orientation="Horizontal">
+        <Label FontFamily="{DynamicResource IconFont}" Content="&#xe3d4;" Padding="0 5 5 0"/>
+        <Label Content="Lägg till Kurs"/>
+      </StackPanel>
+    </Button>
     <Border BorderBrush="{DynamicResource ForegroundColor}" BorderThickness="0 0 0 1" Padding="0 50 0 5">
     <Grid ColumnDefinitions="100,300,100,100, 50" ShowGridLines="false">
       <Label Grid.Column="0" Content="Kursnr" />

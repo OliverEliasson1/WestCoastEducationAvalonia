@@ -18,11 +18,13 @@ public static class ServiceCollectionExtensions
         collection.AddTransient<HomeViewModel>();
         collection.AddTransient<CourseViewModel>();
         collection.AddTransient<ICourseService, CourseService>();
+        collection.AddTransient<AddCourseViewModel>();
 
         collection.AddSingleton<Func<PageViewEnum, ViewModelBase>>(c => name => name switch
         {
             PageViewEnum.Home => c.GetRequiredService<HomeViewModel>(),
             PageViewEnum.Courses => c.GetRequiredService<CourseViewModel>(),
+            PageViewEnum.AddCourse => c.GetRequiredService<AddCourseViewModel>(),
             _ => throw new InvalidOperationException()
         });
     }
